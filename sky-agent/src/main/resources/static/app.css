@@ -1,0 +1,181 @@
+:root {
+  --ink: #241912;
+  --muted: #7a6558;
+  --line: #eadfd4;
+  --paper: #f4efe8;
+  --card: #fffdf9;
+  --accent: #d3542c;
+  --accent-ink: #fff8f4;
+  --user: #fff;
+  --bot: #fff1e6;
+  --ok: #1f7a45;
+  --bad: #a33b2b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 280px at 10% -10%, #ffd7c2 0%, transparent 60%),
+    var(--paper);
+  font: 16px/1.5 "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+.app {
+  max-width: 880px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.brand {
+  margin: 0;
+  letter-spacing: 0.18em;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.health {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.role {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  background: #efe6dc;
+  border-radius: 999px;
+}
+
+.role button, .login button, .hints button, .composer button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+}
+
+.role button {
+  padding: 8px 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.role button.on {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(36, 25, 18, 0.08);
+}
+
+.login, .composer, .bubble {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.login {
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.login p { margin: 0; color: var(--muted); font-size: 14px; }
+.login strong { color: var(--ink); }
+
+.login form, .fields {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+input, textarea {
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  padding: 8px 10px;
+}
+
+.login button, .composer button {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 10px;
+  padding: 8px 14px;
+}
+
+button:disabled { opacity: 0.55; cursor: wait; }
+
+.thread {
+  flex: 1;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bubble {
+  max-width: 86%;
+  padding: 12px 14px;
+  white-space: pre-wrap;
+}
+
+.bubble.me {
+  align-self: flex-end;
+  background: var(--user);
+}
+
+.bubble.bot { align-self: flex-start; background: var(--bot); }
+
+.meta {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.composer { padding: 12px; }
+
+.hints { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+
+.hints button {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.row { display: flex; gap: 8px; }
+textarea { flex: 1; resize: none; }
+
+.ok { color: var(--ok); }
+.bad { color: var(--bad); }
+
+@media (max-width: 720px) {
+  .login, .login form { flex-direction: column; align-items: stretch; }
+  h1 { font-size: 24px; }
+}

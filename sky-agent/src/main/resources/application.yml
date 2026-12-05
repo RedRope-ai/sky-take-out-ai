@@ -1,0 +1,54 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: sky-agent
+  datasource:
+    url: jdbc:mysql://${AGENT_DB_HOST:127.0.0.1}:${AGENT_DB_PORT:3306}/sky_agent?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: ${AGENT_DB_USERNAME:root}
+    password: ${AGENT_DB_PASSWORD:}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  ai:
+    openai:
+      chat:
+        enabled: false
+      embedding:
+        enabled: false
+      image:
+        enabled: false
+      audio:
+        speech:
+          enabled: false
+        transcription:
+          enabled: false
+      moderation:
+        enabled: false
+    retry:
+      max-attempts: 1
+
+agent:
+  sky-base-url: ${SKY_BASE_URL:http://127.0.0.1:8080}
+  vector-store-path: ./data/vector-store.json
+  kb-dir: ./docs/kb
+  idempotency-minutes: 5
+  dev-login-enabled: ${AGENT_DEV_LOGIN:false}
+  deepseek:
+    base-url: https://api.deepseek.com
+    api-key: ${DEEPSEEK_API_KEY:}
+    model: deepseek-chat
+    completions-path: /v1/chat/completions
+  zhipu:
+    base-url: https://open.bigmodel.cn/api/paas/v4
+    api-key: ${ZHIPU_API_KEY:}
+    model: embedding-3
+    embeddings-path: /embeddings
+  jwt:
+    admin-secret: ${SKY_JWT_ADMIN_SECRET:}
+
+logging:
+  level:
+    com.sky.agent: info

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>苍穹外卖助手</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <p class="brand">苍穹外卖</p>
+        <h1>商家助手</h1>
+      </div>
+      <p id="health" class="health">正在检查服务</p>
+    </header>
+
+    <section id="login" class="login"></section>
+
+    <section id="thread" class="thread" aria-live="polite"></section>
+
+    <form id="composer" class="composer">
+      <div id="hints" class="hints"></div>
+      <div class="row">
+        <textarea id="input" rows="2" placeholder="先登录，再提问" maxlength="500"></textarea>
+        <button id="send" type="submit">发送</button>
+      </div>
+    </form>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.OrderRefundTaskMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into order_refund_task
+        (order_id, order_number, amount, status, retry_count, next_retry_time, last_error)
+        values
+        (#{orderId}, #{orderNumber}, #{amount}, #{status}, #{retryCount}, #{nextRetryTime}, #{lastError})
+    </insert>
+
+    <select id="listDue" resultType="OrderRefundTask">
+        select * from order_refund_task
+        where status = 0 and next_retry_time &lt;= #{now}
+        order by next_retry_time
+        limit #{limit}
+    </select>
+
+    <update id="update">
+        update order_refund_task
+        set status = #{status},
+            retry_count = #{retryCount},
+            next_retry_time = #{nextRetryTime},
+            last_error = #{lastError}
+        where id = #{id}
+    </update>
+</mapper>

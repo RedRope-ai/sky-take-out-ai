@@ -1,0 +1,41 @@
+# ---- 构建产物 ----
+**/target/
+*.class
+node_modules/
+admin-web/dist/
+sky-agent/.api-src/
+
+# ---- IDE 与系统文件 ----
+.idea
+*.iml
+.DS_Store
+Thumbs.db
+
+# ---- 本地配置与密钥：一律不入库 ----
+sky-agent/.env
+sky-agent/data/
+sky-agent/logs/
+sky-server/src/main/resources/local-secrets.yml
+*.log
+
+# ---- 本地生成物与评测输出 ----
+sky-agent/eval/runs/
+sky-agent/agent_image/
+graphify-out/
+.screenshots/
+.workbuddy/
+output/
+/docs/
+*.zip
+
+# ---- 老系统（用户端）的测试不入库；sky-agent 的测试要入库 ----
+# 不要用 !sky-agent/** 这种反向规则，它会把上面所有忽略一起推翻。
+sky-server/src/test/
+sky-common/src/test/
+sky-pojo/src/test/
+
+# ---- Markdown：默认不入库 ----
+# 面试稿、修复提示词、操作手册只留本地；根 README 与管理端知识库必须入库。
+*.md
+!/README.md
+!sky-agent/docs/kb/admin/**/*.md
