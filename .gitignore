@@ -25,7 +25,8 @@ graphify-out/
 .screenshots/
 .workbuddy/
 output/
-/docs/
+/docs/*
+!/docs/screenshots/
 *.zip
 
 # ---- 老系统（用户端）的测试不入库；sky-agent 的测试要入库 ----
